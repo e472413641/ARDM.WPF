@@ -1,0 +1,53 @@
+<Window x:Class="ARDM.WPF.Views.Dialogs.SettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:ARDM.WPF.Infrastructure"
+        Title="{loc:Loc Settings}" Height="520" Width="480" WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="{loc:Loc Theme}"/>
+                <ComboBox SelectedValue="{Binding Theme}" SelectedValuePath="Content" Margin="0,4,0,12">
+                    <ComboBoxItem Content="Dark"/>
+                    <ComboBoxItem Content="Light"/>
+                </ComboBox>
+                <TextBlock Text="{loc:Loc Language}"/>
+                <ComboBox SelectedValue="{Binding Language}" SelectedValuePath="Content" Margin="0,4,0,12">
+                    <ComboBoxItem Content="en-US"/>
+                    <ComboBoxItem Content="zh-CN"/>
+                </ComboBox>
+                <TextBlock Text="{loc:Loc FontFamily}"/>
+                <TextBox Text="{Binding FontFamily}" Margin="0,4,0,12"/>
+                <TextBlock Text="{loc:Loc ZoomLevel}"/>
+                <TextBox Text="{Binding ZoomLevel}" Margin="0,4,0,12"/>
+                <TextBlock Text="{loc:Loc KeyLoadBatchSize}"/>
+                <TextBox Text="{Binding KeyLoadBatchSize}" Margin="0,4,0,12"/>
+                <CheckBox Content="{loc:Loc LoadAllKeys}" IsChecked="{Binding LoadAllKeys}" Margin="0,0,0,12"/>
+                <CheckBox Content="{loc:Loc CheckUpdateOnStartup}" IsChecked="{Binding CheckUpdateOnStartup}" Margin="0,0,0,12"/>
+                <TextBlock Text="{loc:Loc AsideWidth}"/>
+                <TextBox Text="{Binding AsideWidth}" Margin="0,4,0,12"/>
+                <GroupBox Header="{loc:Loc Connections}" Margin="0,8,0,0">
+                    <StackPanel Margin="8">
+                        <Button Content="{loc:Loc ExportConnections}" Click="ExportConnections_Click"
+                                Style="{StaticResource PrimaryOutlineButtonStyle}" Margin="0,0,0,8"/>
+                        <Button Content="{loc:Loc ImportConnections}" Click="ImportConnections_Click"
+                                Style="{StaticResource CompactActionButtonStyle}" Margin="0,0,0,8"/>
+                        <Button Content="{loc:Loc ClearLocalCache}" Click="ClearCache_Click"
+                                Style="{StaticResource CompactDangerButtonStyle}"/>
+                    </StackPanel>
+                </GroupBox>
+                <Button Content="{loc:Loc CheckForUpdates}" Click="CheckUpdate_Click"
+                        Style="{StaticResource PrimaryOutlineButtonStyle}" Margin="0,12,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{loc:Loc Save}" Width="90" Margin="0,0,8,0" Click="Save_Click"
+                    Style="{StaticResource PrimaryButtonStyle}"/>
+            <Button Content="{loc:Loc Close}" Width="90" Click="Close_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

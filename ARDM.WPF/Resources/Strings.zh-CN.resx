@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Another Redis Desktop Manager</value></data>
+  <data name="NewConnection" xml:space="preserve"><value>新建连接</value></data>
+  <data name="Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="CommandLog" xml:space="preserve"><value>命令日志</value></data>
+  <data name="CommandLogTooltip" xml:space="preserve"><value>命令日志 (Ctrl+G)</value></data>
+  <data name="Hotkeys" xml:space="preserve"><value>快捷键</value></data>
+  <data name="HotkeysTooltip" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="FilterConnections" xml:space="preserve"><value>筛选连接...</value></data>
+  <data name="HotkeysHelp" xml:space="preserve"><value>Ctrl+N  新建连接&#x0a;Ctrl+,  设置&#x0a;Ctrl+G  命令日志&#x0a;F5      刷新标签页&#x0a;Delete  删除键</value></data>
+  <data name="Status" xml:space="preserve"><value>状态</value></data>
+  <data name="CLI" xml:space="preserve"><value>命令行</value></data>
+  <data name="Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Dup" xml:space="preserve"><value>复制</value></data>
+  <data name="Del" xml:space="preserve"><value>删除</value></data>
+  <data name="Connect" xml:space="preserve"><value>连接</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>断开</value></data>
+  <data name="ConnectTooltip" xml:space="preserve"><value>连接</value></data>
+  <data name="DisconnectTooltip" xml:space="preserve"><value>断开连接</value></data>
+  <data name="Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="TreeView" xml:space="preserve"><value>树形视图</value></data>
+  <data name="NewKey" xml:space="preserve"><value>新建键</value></data>
+  <data name="Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="FlushDb" xml:space="preserve"><value>清空库</value></data>
+  <data name="SlowLog" xml:space="preserve"><value>慢日志</value></data>
+  <data name="Memory" xml:space="preserve"><value>内存</value></data>
+  <data name="ImportKeys" xml:space="preserve"><value>导入键</value></data>
+  <data name="ExportKeys" xml:space="preserve"><value>导出键</value></data>
+  <data name="ImportCmds" xml:space="preserve"><value>导入命令</value></data>
+  <data name="Refresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Confirm" xml:space="preserve"><value>确认</value></data>
+  <data name="Theme" xml:space="preserve"><value>主题</value></data>
+  <data name="Language" xml:space="preserve"><value>语言</value></data>
+  <data name="FontFamily" xml:space="preserve"><value>字体</value></data>
+  <data name="ZoomLevel" xml:space="preserve"><value>缩放比例</value></data>
+  <data name="KeyLoadBatchSize" xml:space="preserve"><value>键加载批次大小</value></data>
+  <data name="LoadAllKeys" xml:space="preserve"><value>加载全部键</value></data>
+  <data name="CheckUpdateOnStartup" xml:space="preserve"><value>启动时检查更新</value></data>
+  <data name="AsideWidth" xml:space="preserve"><value>侧边栏宽度</value></data>
+  <data name="ExportConnections" xml:space="preserve"><value>导出连接 (.ano)</value></data>
+  <data name="ImportConnections" xml:space="preserve"><value>导入连接 (.ano)</value></data>
+  <data name="ClearLocalCache" xml:space="preserve"><value>清除本地缓存</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>检查更新</value></data>
+  <data name="Connections" xml:space="preserve"><value>连接</value></data>
+  <data name="ConnectionNew" xml:space="preserve"><value>新建连接</value></data>
+  <data name="ConnectionEdit" xml:space="preserve"><value>编辑连接</value></data>
+  <data name="Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Host" xml:space="preserve"><value>主机</value></data>
+  <data name="Port" xml:space="preserve"><value>端口</value></data>
+  <data name="UsernameAcl" xml:space="preserve"><value>用户名 (ACL)</value></data>
+  <data name="Password" xml:space="preserve"><value>密码</value></data>
+  <data name="Database" xml:space="preserve"><value>数据库</value></data>
+  <data name="Cluster" xml:space="preserve"><value>集群</value></data>
+  <data name="Sentinel" xml:space="preserve"><value>哨兵</value></data>
+  <data name="SentinelMasterName" xml:space="preserve"><value>哨兵主节点名称</value></data>
+  <data name="Readonly" xml:space="preserve"><value>只读</value></data>
+  <data name="KeySeparator" xml:space="preserve"><value>键分隔符</value></data>
+  <data name="SshTunnel" xml:space="preserve"><value>SSH 隧道</value></data>
+  <data name="EnableSsh" xml:space="preserve"><value>启用 SSH</value></data>
+  <data name="SshHost" xml:space="preserve"><value>SSH 主机</value></data>
+  <data name="SshPort" xml:space="preserve"><value>SSH 端口</value></data>
+  <data name="SshUsername" xml:space="preserve"><value>SSH 用户名</value></data>
+  <data name="SshPassword" xml:space="preserve"><value>SSH 密码</value></data>
+  <data name="PrivateKeyPath" xml:space="preserve"><value>私钥路径</value></data>
+  <data name="TlsSsl" xml:space="preserve"><value>TLS / SSL</value></data>
+  <data name="EnableTls" xml:space="preserve"><value>启用 TLS</value></data>
+  <data name="SkipCertValidation" xml:space="preserve"><value>跳过证书验证</value></data>
+  <data name="ServerNameSni" xml:space="preserve"><value>服务器名称 (SNI)</value></data>
+  <data name="CaCertPath" xml:space="preserve"><value>CA 证书路径</value></data>
+  <data name="ClientCertPath" xml:space="preserve"><value>客户端证书路径</value></data>
+  <data name="KeyName" xml:space="preserve"><value>键名</value></data>
+  <data name="Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Create" xml:space="preserve"><value>创建</value></data>
+  <data name="SetTtl" xml:space="preserve"><value>设置 TTL</value></data>
+  <data name="Dump" xml:space="preserve"><value>导出</value></data>
+  <data name="AutoRefresh" xml:space="preserve"><value>自动刷新</value></data>
+  <data name="Rename" xml:space="preserve"><value>重命名</value></data>
+  <data name="FormattedView" xml:space="preserve"><value>格式化视图</value></data>
+  <data name="Formatter" xml:space="preserve"><value>格式化器</value></data>
+  <data name="Analyze" xml:space="preserve"><value>分析</value></data>
+  <data name="ColKey" xml:space="preserve"><value>键</value></data>
+  <data name="ColValue" xml:space="preserve"><value>值</value></data>
+  <data name="ColTime" xml:space="preserve"><value>时间</value></data>
+  <data name="ColDuration" xml:space="preserve"><value>耗时 (µs)</value></data>
+  <data name="ColCommand" xml:space="preserve"><value>命令</value></data>
+  <data name="ColNode" xml:space="preserve"><value>节点</value></data>
+  <data name="ColMemoryBytes" xml:space="preserve"><value>内存 (字节)</value></data>
+  <data name="ColTtl" xml:space="preserve"><value>TTL</value></data>
+  <data name="ColType" xml:space="preserve"><value>类型</value></data>
+  <data name="ColIndex" xml:space="preserve"><value>索引</value></data>
+  <data name="ColMember" xml:space="preserve"><value>成员</value></data>
+  <data name="ColScore" xml:space="preserve"><value>分数</value></data>
+  <data name="ColFields" xml:space="preserve"><value>字段</value></data>
+  <data name="ColId" xml:space="preserve"><value>ID</value></data>
+  <data name="ColField" xml:space="preserve"><value>字段</value></data>
+  <data name="Execute" xml:space="preserve"><value>执行</value></data>
+  <data name="Clear" xml:space="preserve"><value>清空</value></data>
+  <data name="StatusTabTitleFormat" xml:space="preserve"><value>状态 - {0}</value></data>
+  <data name="CliTabTitleFormat" xml:space="preserve"><value>命令行 - {0}</value></data>
+  <data name="SlowLogTabTitleFormat" xml:space="preserve"><value>慢日志 - {0}</value></data>
+  <data name="MemoryTabTitleFormat" xml:space="preserve"><value>内存 - {0}</value></data>
+  <data name="DeleteConnectionConfirm" xml:space="preserve"><value>确定删除连接 '{0}' 吗？</value></data>
+  <data name="DeleteKeysConfirm" xml:space="preserve"><value>确定删除 {0} 个键吗？</value></data>
+  <data name="FlushDbConfirm" xml:space="preserve"><value>确定清空当前数据库吗？</value></data>
+  <data name="ClearCacheConfirm" xml:space="preserve"><value>清除本地缓存（保留连接）？</value></data>
+  <data name="ImportSuccess" xml:space="preserve"><value>已导入 {0} 个连接，请重启应用刷新列表。</value></data>
+  <data name="Import" xml:space="preserve"><value>导入</value></data>
+  <data name="UpdateCheckTitle" xml:space="preserve"><value>检查更新</value></data>
+  <data name="UpdateCheckMessage" xml:space="preserve"><value>最新 ARDM 版本: {0}&#x0a;请访问 GitHub Releases 下载。</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>无法检查更新。</value></data>
+  <data name="NameRequired" xml:space="preserve"><value>名称不能为空。</value></data>
+  <data name="KeyNameRequired" xml:space="preserve"><value>键名不能为空。</value></data>
+  <data name="ConnectionError" xml:space="preserve"><value>连接错误</value></data>
+  <data name="Connecting" xml:space="preserve"><value>连接中...</value></data>
+  <data name="Connected" xml:space="preserve"><value>已连接</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>已断开</value></data>
+  <data name="ScanCancelled" xml:space="preserve"><value>扫描已取消</value></data>
+  <data name="LoadedKeysFormat" xml:space="preserve"><value>已加载 {0} 个键...</value></data>
+  <data name="KeysCountFormat" xml:space="preserve"><value>{0} 个键</value></data>
+  <data name="ExportedKeysFormat" xml:space="preserve"><value>已导出 {0} 个键</value></data>
+  <data name="AnalyzedKeysFormat" xml:space="preserve"><value>已分析 {0} 个键...</value></data>
+  <data name="AnalyzedKeysDoneFormat" xml:space="preserve"><value>已分析 {0} 个键</value></data>
+  <data name="DbKeysFormat" xml:space="preserve"><value>DB{0} ({1} 个键)</value></data>
+  <data name="DbCustomKeysFormat" xml:space="preserve"><value>{0} ({1} 个键)</value></data>
+  <data name="FlushDbTitle" xml:space="preserve"><value>清空库</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>请先连接 Redis。</value></data>
+  <data name="ExactMatch" xml:space="preserve"><value>精确匹配</value></data>
+  <data name="SelectKeyFirst" xml:space="preserve"><value>请先选择一个键。</value></data>
+  <data name="SearchEnterHint" xml:space="preserve"><value>匹配模式（* 表示全部），按 Enter 搜索</value></data>
+</root>

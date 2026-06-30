@@ -1,0 +1,386 @@
+<mah:MetroWindow
+    x:Class="ARDM.WPF.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="clr-namespace:ARDM.Core.Models;assembly=ARDM.Core"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:loc="clr-namespace:ARDM.WPF.Infrastructure"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:tabs="clr-namespace:ARDM.WPF.ViewModels.Tabs"
+    xmlns:views="clr-namespace:ARDM.WPF.Views.Tabs"
+    xmlns:vm="clr-namespace:ARDM.WPF.ViewModels"
+    Title="{Binding WindowTitle}"
+    Width="1280"
+    Height="800"
+    GlowBrush="{StaticResource ArdmPrimaryBrush}"
+    TitleCharacterCasing="Normal">
+    <Window.InputBindings>
+        <KeyBinding
+            Key="N"
+            Command="{Binding NewConnectionCommand}"
+            Modifiers="Control" />
+        <KeyBinding
+            Key="OemComma"
+            Command="{Binding OpenSettingsCommand}"
+            Modifiers="Control" />
+        <KeyBinding
+            Key="G"
+            Command="{Binding ToggleCommandLogCommand}"
+            Modifiers="Control" />
+        <KeyBinding Key="F5" Command="{Binding SelectedTab.RefreshCommand, FallbackValue={x:Null}}" />
+    </Window.InputBindings>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition
+                Width="{Binding AsideWidth, Mode=TwoWay}"
+                MinWidth="200"
+                MaxWidth="1500" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!--  Aside Panel  -->
+        <Border
+            Grid.Column="0"
+            Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+            BorderBrush="{DynamicResource MahApps.Brushes.Gray7}"
+            BorderThickness="0,0,1,0">
+            <DockPanel LastChildFill="True">
+                <!--  Top toolbar  -->
+                <StackPanel Margin="8,8,8,4" DockPanel.Dock="Top">
+                    <!--  Primary CTA: New Connection  -->
+                    <Button
+                        Margin="0,0,0,8"
+                        Padding="12,8"
+                        HorizontalAlignment="Stretch"
+                        Command="{Binding NewConnectionCommand}"
+                        Style="{StaticResource PrimaryButtonStyle}">
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <iconPacks:PackIconMaterial
+                                Width="16"
+                                Height="16"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                Kind="Plus" />
+                            <TextBlock VerticalAlignment="Center" Text="{loc:Loc NewConnection}" />
+                        </StackPanel>
+                    </Button>
+
+                    <!--  Icon tool row  -->
+                    <UniformGrid Margin="0,0,0,8" Columns="3">
+                        <Button
+                            Margin="0,0,4,0"
+                            Command="{Binding OpenSettingsCommand}"
+                            Style="{StaticResource IconToolButtonStyle}"
+                            ToolTip="{loc:Loc Settings}">
+                            <iconPacks:PackIconMaterial
+                                Width="18"
+                                Height="18"
+                                Kind="Cog" />
+                        </Button>
+                        <Button
+                            Margin="0,0,4,0"
+                            Command="{Binding ToggleCommandLogCommand}"
+                            Style="{StaticResource IconToolButtonStyle}"
+                            ToolTip="{loc:Loc CommandLogTooltip}">
+                            <iconPacks:PackIconMaterial
+                                Width="18"
+                                Height="18"
+                                Kind="History" />
+                        </Button>
+                        <Button
+                            Command="{Binding ToggleHotkeysCommand}"
+                            Style="{StaticResource IconToolButtonStyle}"
+                            ToolTip="{loc:Loc HotkeysTooltip}">
+                            <iconPacks:PackIconMaterial
+                                Width="18"
+                                Height="18"
+                                Kind="Keyboard" />
+                        </Button>
+                    </UniformGrid>
+
+                    <!--  Filter  -->
+                    <TextBox mah:TextBoxHelper.Watermark="{loc:Loc FilterConnections}" Text="{Binding ConnectionFilter, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <ScrollViewer
+                    MaxHeight="200"
+                    DockPanel.Dock="Bottom"
+                    Visibility="{Binding ShowCommandLog, Converter={StaticResource BoolToVis}}">
+                    <ItemsControl Margin="8" ItemsSource="{Binding CommandLog}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock
+                                    FontSize="11"
+                                    Text="{Binding Command}"
+                                    TextTrimming="CharacterEllipsis"
+                                    ToolTip="{Binding Command}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <Border
+                    Margin="8"
+                    Padding="8"
+                    Background="{DynamicResource MahApps.Brushes.Gray8}"
+                    CornerRadius="4"
+                    DockPanel.Dock="Bottom"
+                    Visibility="{Binding ShowHotkeys, Converter={StaticResource BoolToVis}}">
+                    <TextBlock
+                        FontSize="11"
+                        Text="{Binding HotkeysHelpText}"
+                        TextWrapping="Wrap" />
+                </Border>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl Margin="8,0,8,8" ItemsSource="{Binding FilteredConnections}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ConnectionPanelViewModel}">
+                                <Expander Margin="0,0,0,8" IsExpanded="{Binding IsExpanded}">
+                                    <Expander.Header>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="4" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <Border
+                                                Grid.Column="0"
+                                                Margin="0,0,6,0"
+                                                Background="{Binding Model.ColorTag}"
+                                                CornerRadius="2" />
+                                            <StackPanel Grid.Column="1">
+                                                <TextBlock FontWeight="SemiBold" Text="{Binding Model.Name}" />
+                                                <TextBlock
+                                                    FontSize="11"
+                                                    Opacity="0.7"
+                                                    Text="{Binding StatusMessage}" />
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                                <Button
+                                                    Command="{Binding ConnectCommand}"
+                                                    Foreground="{StaticResource ArdmSuccessBrush}"
+                                                    Style="{StaticResource IconOnlyButtonStyle}"
+                                                    ToolTip="{loc:Loc ConnectTooltip}">
+                                                    <iconPacks:PackIconMaterial
+                                                        Width="14"
+                                                        Height="14"
+                                                        Kind="Play" />
+                                                </Button>
+                                                <Button
+                                                    Command="{Binding DisconnectCommand}"
+                                                    Foreground="{StaticResource ArdmDangerBrush}"
+                                                    Style="{StaticResource IconOnlyButtonStyle}"
+                                                    ToolTip="{loc:Loc DisconnectTooltip}">
+                                                    <iconPacks:PackIconMaterial
+                                                        Width="14"
+                                                        Height="14"
+                                                        Kind="Close" />
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Expander.Header>
+                                    <StackPanel Margin="0,8,0,0">
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <Button
+                                                Command="{Binding OpenStatusCommand}"
+                                                Content="{loc:Loc Status}"
+                                                Style="{StaticResource PrimaryOutlineButtonStyle}" />
+                                            <Button
+                                                Command="{Binding OpenCliCommand}"
+                                                Content="{loc:Loc CLI}"
+                                                Style="{StaticResource PrimaryOutlineButtonStyle}" />
+                                            <Button
+                                                Click="ConnectionEdit_Click"
+                                                Content="{loc:Loc Edit}"
+                                                Style="{StaticResource CompactActionButtonStyle}"
+                                                Tag="{Binding}" />
+                                            <Button
+                                                Click="ConnectionDuplicate_Click"
+                                                Content="{loc:Loc Dup}"
+                                                Style="{StaticResource CompactActionButtonStyle}"
+                                                Tag="{Binding}" />
+                                            <Button
+                                                Click="ConnectionDelete_Click"
+                                                Content="{loc:Loc Del}"
+                                                Style="{StaticResource CompactDangerButtonStyle}"
+                                                Tag="{Binding}" />
+                                        </WrapPanel>
+                                        <ComboBox
+                                            Margin="0,0,0,8"
+                                            ItemsSource="{Binding Databases}"
+                                            SelectedItem="{Binding SelectedDb}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type core:DbInfo}">
+                                                    <TextBlock>
+                                                        <TextBlock.Text>
+                                                            <MultiBinding Converter="{StaticResource DbInfoDisplay}">
+                                                                <Binding />
+                                                                <Binding Path="RefreshToken" Source="{x:Static loc:LocalizationManager.Instance}" />
+                                                            </MultiBinding>
+                                                        </TextBlock.Text>
+                                                    </TextBlock>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <Grid Margin="0,0,0,8">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox
+                                                mah:TextBoxHelper.Watermark="{loc:Loc SearchEnterHint}"
+                                                KeyDown="SearchBox_KeyDown"
+                                                Text="{Binding SearchPattern, UpdateSourceTrigger=PropertyChanged}" />
+                                            <Button
+                                                Grid.Column="1"
+                                                Margin="4,0,0,0"
+                                                Padding="10,4"
+                                                Command="{Binding SearchKeysCommand}"
+                                                Content="{loc:Loc Search}"
+                                                Style="{StaticResource PrimaryButtonStyle}" />
+                                            <Button
+                                                Grid.Column="2"
+                                                Margin="4,0,0,0"
+                                                Padding="10,4"
+                                                Command="{Binding CancelScanCommand}"
+                                                Content="{loc:Loc Stop}"
+                                                Style="{StaticResource WarningButtonStyle}" />
+                                        </Grid>
+                                        <StackPanel Margin="0,0,0,8" Orientation="Horizontal">
+                                            <CheckBox
+                                                Margin="0,0,16,0"
+                                                Content="{loc:Loc ExactMatch}"
+                                                IsChecked="{Binding ExactMatch}" />
+                                            <CheckBox Content="{loc:Loc TreeView}" IsChecked="{Binding TreeView}" />
+                                        </StackPanel>
+                                        <WrapPanel Margin="0,0,0,8">
+                                            <Button
+                                                Command="{Binding NewKeyCommand}"
+                                                Content="{loc:Loc NewKey}"
+                                                Style="{StaticResource PrimaryOutlineButtonStyle}" />
+                                            <Button
+                                                Command="{Binding DeleteKeysCommand}"
+                                                Content="{loc:Loc Delete}"
+                                                Style="{StaticResource CompactDangerButtonStyle}" />
+                                            <Button
+                                                Command="{Binding FlushDbCommand}"
+                                                Content="{loc:Loc FlushDb}"
+                                                Style="{StaticResource WarningButtonStyle}" />
+                                        </WrapPanel>
+                                        <ListBox
+                                            Height="200"
+                                            ItemsSource="{Binding Keys}"
+                                            KeyDown="KeyList_KeyDown"
+                                            MouseDoubleClick="KeyList_MouseDoubleClick"
+                                            SelectedItem="{Binding SelectedKeyName, Mode=TwoWay}"
+                                            SelectionChanged="KeyList_SelectionChanged"
+                                            SelectionMode="Extended"
+                                            Visibility="{Binding TreeView, Converter={StaticResource BoolToVis}, ConverterParameter=Inverse}">
+                                            <ListBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock Text="{Binding}" />
+                                                </DataTemplate>
+                                            </ListBox.ItemTemplate>
+                                        </ListBox>
+                                        <TreeView
+                                            Height="200"
+                                            ItemsSource="{Binding TreeNodes}"
+                                            MouseDoubleClick="KeyTree_MouseDoubleClick"
+                                            SelectedItemChanged="KeyTree_SelectedItemChanged"
+                                            Visibility="{Binding TreeView, Converter={StaticResource BoolToVis}}">
+                                            <TreeView.ItemTemplate>
+                                                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                                    <TextBlock Text="{Binding Name}" />
+                                                </HierarchicalDataTemplate>
+                                            </TreeView.ItemTemplate>
+                                        </TreeView>
+                                        <WrapPanel Margin="0,8,0,0">
+                                            <Button
+                                                Command="{Binding OpenSlowLogCommand}"
+                                                Content="{loc:Loc SlowLog}"
+                                                Style="{StaticResource CompactActionButtonStyle}" />
+                                            <Button
+                                                Command="{Binding OpenMemoryAnalysisCommand}"
+                                                Content="{loc:Loc Memory}"
+                                                Style="{StaticResource CompactActionButtonStyle}" />
+                                            <Button
+                                                Command="{Binding ImportKeysCommand}"
+                                                Content="{loc:Loc ImportKeys}"
+                                                Style="{StaticResource CompactActionButtonStyle}" />
+                                            <Button
+                                                Command="{Binding ExportKeysCommand}"
+                                                Content="{loc:Loc ExportKeys}"
+                                                Style="{StaticResource CompactActionButtonStyle}" />
+                                            <Button
+                                                Command="{Binding ImportCmdsCommand}"
+                                                Content="{loc:Loc ImportCmds}"
+                                                Style="{StaticResource CompactActionButtonStyle}" />
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Expander>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <GridSplitter
+            Grid.Column="1"
+            Width="4"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Stretch"
+            DragCompleted="AsideSplitter_DragCompleted" />
+
+        <!--  Tab Workspace  -->
+        <Grid Grid.Column="2">
+            <TabControl
+                x:Name="TabsControl"
+                mah:HeaderedControlHelper.HeaderFontSize="13"
+                ItemsSource="{Binding Tabs}"
+                PreviewMouseWheel="TabItem_MouseWheel"
+                SelectedItem="{Binding SelectedTab}">
+                <TabControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:TabItemViewModel}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Margin="0,0,6,0" Text="{Binding Title}" />
+                            <Button
+                                Padding="2,0"
+                                Click="TabClose_Click"
+                                Content="×"
+                                FontSize="10"
+                                Style="{StaticResource IconOnlyButtonStyle}"
+                                Tag="{Binding}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+                <TabControl.ContentTemplate>
+                    <DataTemplate DataType="{x:Type vm:TabItemViewModel}">
+                        <ContentControl Content="{Binding}">
+                            <ContentControl.Resources>
+                                <DataTemplate DataType="{x:Type tabs:StatusTabViewModel}">
+                                    <views:StatusTabView />
+                                </DataTemplate>
+                                <DataTemplate DataType="{x:Type tabs:CliTabViewModel}">
+                                    <views:CliTabView />
+                                </DataTemplate>
+                                <DataTemplate DataType="{x:Type tabs:SlowLogTabViewModel}">
+                                    <views:SlowLogTabView />
+                                </DataTemplate>
+                                <DataTemplate DataType="{x:Type tabs:MemoryAnalysisTabViewModel}">
+                                    <views:MemoryAnalysisTabView />
+                                </DataTemplate>
+                                <DataTemplate DataType="{x:Type tabs:KeyDetailTabViewModel}">
+                                    <views:KeyDetailTabView />
+                                </DataTemplate>
+                            </ContentControl.Resources>
+                        </ContentControl>
+                    </DataTemplate>
+                </TabControl.ContentTemplate>
+            </TabControl>
+        </Grid>
+    </Grid>
+</mah:MetroWindow>

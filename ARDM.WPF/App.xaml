@@ -1,0 +1,19 @@
+<Application x:Class="ARDM.WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:ARDM.WPF.Converters"
+             xmlns:loc="clr-namespace:ARDM.WPF.Infrastructure">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
+                <ResourceDictionary Source="Resources/ThemeStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:BoolToVisibilityConverter x:Key="BoolToVis"/>
+            <conv:TypeMatchVisibilityConverter x:Key="TypeMatchVis"/>
+            <conv:DbInfoDisplayConverter x:Key="DbInfoDisplay"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,73 @@
+<UserControl x:Class="ARDM.WPF.Views.Tabs.KeyDetailTabView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="clr-namespace:ARDM.WPF.Infrastructure">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="8">
+        <StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="{loc:Loc ColType}" FontWeight="Bold" Margin="0,0,8,0"/>
+                <TextBlock Text="{Binding KeyInfo.Type}"/>
+                <TextBlock Text="{loc:Loc ColTtl}" FontWeight="Bold" Margin="16,0,8,0"/>
+                <TextBox Text="{Binding TtlInput}" Width="80"/>
+                <Button Content="{loc:Loc SetTtl}" Command="{Binding SetTtlCommand}" Style="{StaticResource CompactActionButtonStyle}" Margin="8,0,0,0"/>
+                <Button Content="{loc:Loc Refresh}" Command="{Binding RefreshCommand}" Style="{StaticResource PrimaryOutlineButtonStyle}" Margin="8,0,0,0"/>
+                <Button Content="{loc:Loc Delete}" Command="{Binding DeleteKeyCommand}" Style="{StaticResource CompactDangerButtonStyle}" Margin="8,0,0,0"/>
+                <Button Content="{loc:Loc Dump}" Command="{Binding DumpKeyCommand}" Style="{StaticResource CompactActionButtonStyle}" Margin="8,0,0,0"/>
+                <CheckBox Content="{loc:Loc AutoRefresh}" IsChecked="{Binding AutoRefresh}" Margin="16,0,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <TextBlock Text="{loc:Loc Rename}" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding RenameInput}" Width="300" Margin="8,0,0,0"/>
+                <Button Content="{loc:Loc Rename}" Command="{Binding RenameKeyCommand}" Style="{StaticResource CompactActionButtonStyle}" Margin="8,0,0,0"/>
+            </StackPanel>
+            <TextBlock Text="{Binding DumpOutput}" TextWrapping="Wrap" Margin="0,0,0,8" FontFamily="Consolas"/>
+
+            <StackPanel Visibility="{Binding KeyInfo.Type, Converter={StaticResource TypeMatchVis}, ConverterParameter=string|default}">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <TextBlock Text="{loc:Loc Formatter}" VerticalAlignment="Center"/>
+                    <ComboBox ItemsSource="{Binding Formatters}" SelectedItem="{Binding SelectedFormatter}" Width="120" Margin="8,0,0,0"/>
+                </StackPanel>
+                <TextBox Text="{Binding StringValue, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True"
+                         Height="120" FontFamily="Consolas" TextWrapping="Wrap"/>
+                <TextBlock Text="{loc:Loc FormattedView}" Margin="0,8,0,4"/>
+                <TextBox Text="{Binding FormattedValue, Mode=OneWay}" IsReadOnly="True" Height="100" FontFamily="Consolas" TextWrapping="Wrap"/>
+                <Button Content="{loc:Loc Save}" Command="{Binding SaveStringCommand}" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Margin="0,8,0,0"/>
+            </StackPanel>
+
+            <DataGrid ItemsSource="{Binding HashFields}" AutoGenerateColumns="False" Margin="0,8,0,0"
+                      Visibility="{Binding KeyInfo.Type, Converter={StaticResource TypeMatchVis}, ConverterParameter=hash}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{loc:Loc ColField}" Binding="{Binding Field}" Width="*"/>
+                    <DataGridTextColumn Header="{loc:Loc ColValue}" Binding="{Binding Value}" Width="2*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <DataGrid ItemsSource="{Binding ListItems}" AutoGenerateColumns="False" Margin="0,8,0,0"
+                      Visibility="{Binding KeyInfo.Type, Converter={StaticResource TypeMatchVis}, ConverterParameter=list}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{loc:Loc ColIndex}" Binding="{Binding Index}" Width="80"/>
+                    <DataGridTextColumn Header="{loc:Loc ColValue}" Binding="{Binding Value}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <ListBox ItemsSource="{Binding SetMembers}" Margin="0,8,0,0" MaxHeight="300"
+                     Visibility="{Binding KeyInfo.Type, Converter={StaticResource TypeMatchVis}, ConverterParameter=set}"/>
+
+            <DataGrid ItemsSource="{Binding ZSetMembers}" AutoGenerateColumns="False" Margin="0,8,0,0"
+                      Visibility="{Binding KeyInfo.Type, Converter={StaticResource TypeMatchVis}, ConverterParameter=zset}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{loc:Loc ColMember}" Binding="{Binding Member}" Width="*"/>
+                    <DataGridTextColumn Header="{loc:Loc ColScore}" Binding="{Binding Score}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <DataGrid ItemsSource="{Binding StreamEntries}" AutoGenerateColumns="False" Margin="0,8,0,0"
+                      Visibility="{Binding KeyInfo.Type, Converter={StaticResource TypeMatchVis}, ConverterParameter=stream}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{loc:Loc ColId}" Binding="{Binding Id}" Width="180"/>
+                    <DataGridTextColumn Header="{loc:Loc ColFields}" Binding="{Binding Fields}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

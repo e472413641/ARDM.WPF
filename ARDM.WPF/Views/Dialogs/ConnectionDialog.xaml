@@ -1,0 +1,69 @@
+<Window x:Class="ARDM.WPF.Views.Dialogs.ConnectionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:loc="clr-namespace:ARDM.WPF.Infrastructure"
+        Title="{loc:Loc ConnectionNew}" Height="620" Width="520"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="{loc:Loc Name}" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+                <TextBlock Text="{loc:Loc Host}" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding Host}" Margin="0,0,0,8"/>
+                <TextBlock Text="{loc:Loc Port}" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding Port}" Margin="0,0,0,8"/>
+                <TextBlock Text="{loc:Loc UsernameAcl}" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding Username}" Margin="0,0,0,8"/>
+                <TextBlock Text="{loc:Loc Password}" Margin="0,0,0,4"/>
+                <PasswordBox x:Name="PasswordBox" Margin="0,0,0,8" PasswordChanged="PasswordBox_PasswordChanged"/>
+                <TextBlock Text="{loc:Loc Database}" Margin="0,0,0,4"/>
+                <TextBox Text="{Binding Database}" Margin="0,0,0,8"/>
+                <CheckBox Content="{loc:Loc Cluster}" IsChecked="{Binding IsCluster}" Margin="0,4"/>
+                <CheckBox Content="{loc:Loc Sentinel}" IsChecked="{Binding IsSentinel}" Margin="0,4"/>
+                <TextBlock Text="{loc:Loc SentinelMasterName}" Margin="0,8,0,4"/>
+                <TextBox Text="{Binding SentinelMasterName}" Margin="0,0,0,8"/>
+                <CheckBox Content="{loc:Loc Readonly}" IsChecked="{Binding Readonly}" Margin="0,4"/>
+                <TextBlock Text="{loc:Loc KeySeparator}" Margin="0,8,0,4"/>
+                <TextBox Text="{Binding KeySeparator}" Margin="0,0,0,8"/>
+                <Expander Header="{loc:Loc SshTunnel}" Margin="0,8,0,0">
+                    <StackPanel Margin="8">
+                        <CheckBox Content="{loc:Loc EnableSsh}" IsChecked="{Binding Ssh.Enabled}"/>
+                        <TextBlock Text="{loc:Loc SshHost}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Ssh.Host}"/>
+                        <TextBlock Text="{loc:Loc SshPort}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Ssh.Port}"/>
+                        <TextBlock Text="{loc:Loc SshUsername}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Ssh.Username}"/>
+                        <TextBlock Text="{loc:Loc SshPassword}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Ssh.Password}"/>
+                        <TextBlock Text="{loc:Loc PrivateKeyPath}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Ssh.PrivateKeyPath}"/>
+                    </StackPanel>
+                </Expander>
+                <Expander Header="{loc:Loc TlsSsl}" Margin="0,8,0,0">
+                    <StackPanel Margin="8">
+                        <CheckBox Content="{loc:Loc EnableTls}" IsChecked="{Binding Tls.Enabled}"/>
+                        <CheckBox Content="{loc:Loc SkipCertValidation}" IsChecked="{Binding Tls.SkipCertValidation}" Margin="0,8,0,0"/>
+                        <TextBlock Text="{loc:Loc ServerNameSni}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Tls.ServerName}"/>
+                        <TextBlock Text="{loc:Loc CaCertPath}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Tls.CaCertPath}"/>
+                        <TextBlock Text="{loc:Loc ClientCertPath}" Margin="0,8,0,4"/>
+                        <TextBox Text="{Binding Tls.ClientCertPath}"/>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="{loc:Loc Save}" Width="90" Margin="0,0,8,0" Click="Save_Click"
+                    Style="{StaticResource PrimaryButtonStyle}"/>
+            <Button Content="{loc:Loc Cancel}" Width="90" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

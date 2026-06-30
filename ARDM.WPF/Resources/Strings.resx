@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>Another Redis Desktop Manager</value></data>
+  <data name="NewConnection" xml:space="preserve"><value>New Connection</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="CommandLog" xml:space="preserve"><value>Command Log</value></data>
+  <data name="CommandLogTooltip" xml:space="preserve"><value>Command Log (Ctrl+G)</value></data>
+  <data name="Hotkeys" xml:space="preserve"><value>Hotkeys</value></data>
+  <data name="HotkeysTooltip" xml:space="preserve"><value>Keyboard shortcuts</value></data>
+  <data name="FilterConnections" xml:space="preserve"><value>Filter connections...</value></data>
+  <data name="HotkeysHelp" xml:space="preserve"><value>Ctrl+N  New Connection&#x0a;Ctrl+,  Settings&#x0a;Ctrl+G  Command Log&#x0a;F5      Refresh Tab&#x0a;Delete  Delete Key</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="CLI" xml:space="preserve"><value>CLI</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Dup" xml:space="preserve"><value>Dup</value></data>
+  <data name="Del" xml:space="preserve"><value>Del</value></data>
+  <data name="Connect" xml:space="preserve"><value>Connect</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="ConnectTooltip" xml:space="preserve"><value>Connect</value></data>
+  <data name="DisconnectTooltip" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="TreeView" xml:space="preserve"><value>Tree View</value></data>
+  <data name="NewKey" xml:space="preserve"><value>New Key</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="FlushDb" xml:space="preserve"><value>Flush DB</value></data>
+  <data name="SlowLog" xml:space="preserve"><value>Slow Log</value></data>
+  <data name="Memory" xml:space="preserve"><value>Memory</value></data>
+  <data name="ImportKeys" xml:space="preserve"><value>Import Keys</value></data>
+  <data name="ExportKeys" xml:space="preserve"><value>Export Keys</value></data>
+  <data name="ImportCmds" xml:space="preserve"><value>Import CMDs</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="FontFamily" xml:space="preserve"><value>Font Family</value></data>
+  <data name="ZoomLevel" xml:space="preserve"><value>Zoom Level</value></data>
+  <data name="KeyLoadBatchSize" xml:space="preserve"><value>Key Load Batch Size</value></data>
+  <data name="LoadAllKeys" xml:space="preserve"><value>Load All Keys</value></data>
+  <data name="CheckUpdateOnStartup" xml:space="preserve"><value>Check update on startup</value></data>
+  <data name="AsideWidth" xml:space="preserve"><value>Aside Width</value></data>
+  <data name="ExportConnections" xml:space="preserve"><value>Export Connections (.ano)</value></data>
+  <data name="ImportConnections" xml:space="preserve"><value>Import Connections (.ano)</value></data>
+  <data name="ClearLocalCache" xml:space="preserve"><value>Clear Local Cache</value></data>
+  <data name="CheckForUpdates" xml:space="preserve"><value>Check for Updates</value></data>
+  <data name="Connections" xml:space="preserve"><value>Connections</value></data>
+  <data name="ConnectionNew" xml:space="preserve"><value>New Connection</value></data>
+  <data name="ConnectionEdit" xml:space="preserve"><value>Edit Connection</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Host" xml:space="preserve"><value>Host</value></data>
+  <data name="Port" xml:space="preserve"><value>Port</value></data>
+  <data name="UsernameAcl" xml:space="preserve"><value>Username (ACL)</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Database" xml:space="preserve"><value>Database</value></data>
+  <data name="Cluster" xml:space="preserve"><value>Cluster</value></data>
+  <data name="Sentinel" xml:space="preserve"><value>Sentinel</value></data>
+  <data name="SentinelMasterName" xml:space="preserve"><value>Sentinel Master Name</value></data>
+  <data name="Readonly" xml:space="preserve"><value>Readonly</value></data>
+  <data name="KeySeparator" xml:space="preserve"><value>Key Separator</value></data>
+  <data name="SshTunnel" xml:space="preserve"><value>SSH Tunnel</value></data>
+  <data name="EnableSsh" xml:space="preserve"><value>Enable SSH</value></data>
+  <data name="SshHost" xml:space="preserve"><value>SSH Host</value></data>
+  <data name="SshPort" xml:space="preserve"><value>SSH Port</value></data>
+  <data name="SshUsername" xml:space="preserve"><value>SSH Username</value></data>
+  <data name="SshPassword" xml:space="preserve"><value>SSH Password</value></data>
+  <data name="PrivateKeyPath" xml:space="preserve"><value>Private Key Path</value></data>
+  <data name="TlsSsl" xml:space="preserve"><value>TLS / SSL</value></data>
+  <data name="EnableTls" xml:space="preserve"><value>Enable TLS</value></data>
+  <data name="SkipCertValidation" xml:space="preserve"><value>Skip Certificate Validation</value></data>
+  <data name="ServerNameSni" xml:space="preserve"><value>Server Name (SNI)</value></data>
+  <data name="CaCertPath" xml:space="preserve"><value>CA Cert Path</value></data>
+  <data name="ClientCertPath" xml:space="preserve"><value>Client Cert Path</value></data>
+  <data name="KeyName" xml:space="preserve"><value>Key Name</value></data>
+  <data name="Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="SetTtl" xml:space="preserve"><value>Set TTL</value></data>
+  <data name="Dump" xml:space="preserve"><value>Dump</value></data>
+  <data name="AutoRefresh" xml:space="preserve"><value>Auto Refresh</value></data>
+  <data name="Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="FormattedView" xml:space="preserve"><value>Formatted View</value></data>
+  <data name="Formatter" xml:space="preserve"><value>Formatter</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analyze</value></data>
+  <data name="ColKey" xml:space="preserve"><value>Key</value></data>
+  <data name="ColValue" xml:space="preserve"><value>Value</value></data>
+  <data name="ColTime" xml:space="preserve"><value>Time</value></data>
+  <data name="ColDuration" xml:space="preserve"><value>Duration (µs)</value></data>
+  <data name="ColCommand" xml:space="preserve"><value>Command</value></data>
+  <data name="ColNode" xml:space="preserve"><value>Node</value></data>
+  <data name="ColMemoryBytes" xml:space="preserve"><value>Memory (bytes)</value></data>
+  <data name="ColTtl" xml:space="preserve"><value>TTL</value></data>
+  <data name="ColType" xml:space="preserve"><value>Type</value></data>
+  <data name="ColIndex" xml:space="preserve"><value>Index</value></data>
+  <data name="ColMember" xml:space="preserve"><value>Member</value></data>
+  <data name="ColScore" xml:space="preserve"><value>Score</value></data>
+  <data name="ColFields" xml:space="preserve"><value>Fields</value></data>
+  <data name="ColId" xml:space="preserve"><value>ID</value></data>
+  <data name="ColField" xml:space="preserve"><value>Field</value></data>
+  <data name="Execute" xml:space="preserve"><value>Execute</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="StatusTabTitleFormat" xml:space="preserve"><value>Status - {0}</value></data>
+  <data name="CliTabTitleFormat" xml:space="preserve"><value>CLI - {0}</value></data>
+  <data name="SlowLogTabTitleFormat" xml:space="preserve"><value>Slow Log - {0}</value></data>
+  <data name="MemoryTabTitleFormat" xml:space="preserve"><value>Memory - {0}</value></data>
+  <data name="DeleteConnectionConfirm" xml:space="preserve"><value>Delete connection '{0}'?</value></data>
+  <data name="DeleteKeysConfirm" xml:space="preserve"><value>Delete {0} key(s)?</value></data>
+  <data name="FlushDbConfirm" xml:space="preserve"><value>Flush current database?</value></data>
+  <data name="ClearCacheConfirm" xml:space="preserve"><value>Clear local cache (except connections)?</value></data>
+  <data name="ImportSuccess" xml:space="preserve"><value>Imported {0} connection(s). Restart app to refresh list.</value></data>
+  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="UpdateCheckTitle" xml:space="preserve"><value>Update Check</value></data>
+  <data name="UpdateCheckMessage" xml:space="preserve"><value>Latest ARDM release: {0}&#x0a;Visit GitHub releases to download.</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>Unable to check for updates.</value></data>
+  <data name="NameRequired" xml:space="preserve"><value>Name is required.</value></data>
+  <data name="KeyNameRequired" xml:space="preserve"><value>Key name is required.</value></data>
+  <data name="ConnectionError" xml:space="preserve"><value>Connection Error</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Connecting...</value></data>
+  <data name="Connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="Disconnected" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="ScanCancelled" xml:space="preserve"><value>Scan cancelled</value></data>
+  <data name="LoadedKeysFormat" xml:space="preserve"><value>Loaded {0} keys...</value></data>
+  <data name="KeysCountFormat" xml:space="preserve"><value>{0} keys</value></data>
+  <data name="ExportedKeysFormat" xml:space="preserve"><value>Exported {0} keys</value></data>
+  <data name="AnalyzedKeysFormat" xml:space="preserve"><value>Analyzed {0} keys...</value></data>
+  <data name="AnalyzedKeysDoneFormat" xml:space="preserve"><value>{0} keys analyzed</value></data>
+  <data name="DbKeysFormat" xml:space="preserve"><value>DB{0} ({1} keys)</value></data>
+  <data name="DbCustomKeysFormat" xml:space="preserve"><value>{0} ({1} keys)</value></data>
+  <data name="FlushDbTitle" xml:space="preserve"><value>Flush DB</value></data>
+  <data name="NotConnected" xml:space="preserve"><value>Please connect to Redis first.</value></data>
+  <data name="ExactMatch" xml:space="preserve"><value>Exact Match</value></data>
+  <data name="SelectKeyFirst" xml:space="preserve"><value>Please select a key first.</value></data>
+  <data name="SearchEnterHint" xml:space="preserve"><value>Pattern (* for all), press Enter to search</value></data>
+</root>
